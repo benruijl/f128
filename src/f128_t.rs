@@ -422,10 +422,14 @@ impl FromPrimitive for f128 {
 }
 
 impl Num for f128 {
-    type FromStrRadixErr = ();
+    type FromStrRadixErr = NulError;
     #[inline]
-    fn from_str_radix(s: &str, radix: u32) -> Result<Self, ()> {
-        unimplemented!()
+    fn from_str_radix(s: &str, radix: u32) -> Result<Self, NulError> {
+        if radix == 10 {
+            f128::parse(s)
+        } else {
+            unimplemented!()
+        }
     }
 }
 
