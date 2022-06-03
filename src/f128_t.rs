@@ -25,7 +25,7 @@ macro_rules! f128_from_x {
     }};
 }
 
-#[repr(C)]
+#[repr(C, align(16))]
 #[derive(Clone, Copy)]
 pub struct f128(pub(crate) [u8; 16]);
 
